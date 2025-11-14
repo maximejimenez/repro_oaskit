@@ -1,18 +1,13 @@
 defmodule ReproOaskit do
-  @moduledoc """
-  Documentation for `ReproOaskit`.
-  """
+  def repro() do
+    {operations, _jsv_root} = Oaskit.build_spec!(ReproOaskit.ExternalApiSpec)
+    operation_id = "showPetById"
+    custom_property = "x-custom-attribute"
 
-  @doc """
-  Hello world.
+    operation = Map.fetch!(operations, operation_id)
 
-  ## Examples
+    dbg(operation)
 
-      iex> ReproOaskit.hello()
-      :world
-
-  """
-  def hello do
-    :world
+    {:ok} = Map.fetch(operation, custom_property)
   end
 end
